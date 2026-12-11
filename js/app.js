@@ -16,8 +16,8 @@ export const firebaseConfig = {
 };
 
 // ⚠️ ধাপ ২: আপনার Cloudinary তথ্য এখানে বসান
-export const CLOUDINARY_CLOUD_NAME = "YOUR_CLOUD_NAME";
-export const CLOUDINARY_UPLOAD_PRESET = "YOUR_UNSIGNED_PRESET";
+export const CLOUDINARY_CLOUD_NAME = "cccxv1pr";
+export const CLOUDINARY_UPLOAD_PRESET = "batighor_preset";
 
 export const app = initializeApp(firebaseConfig);
 export const db = getFirestore(app);
