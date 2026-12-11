@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>অ্যাডমিন প্যানেল — বাতিঘর</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="admin">
+  <div id="site-header"></div>
+  <main class="container">
+
+    <!-- Login -->
+    <div id="login-view" class="card login-box hidden">
+      <h2 class="section-title">অ্যাডমিন লগইন</h2>
+      <form id="login-form">
+        <label>ইমেইল</label>
+        <input type="email" id="login-email" required>
+        <label>পাসওয়ার্ড</label>
+        <input type="password" id="login-pass" required>
+        <p id="login-error" style="color:#dc2626;margin-top:8px"></p>
+        <button class="btn" style="width:100%;margin-top:14px">প্রবেশ করুন</button>
+      </form>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dash-view" class="hidden">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding-top:24px;flex-wrap:wrap;gap:10px">
+        <h1 style="color:var(--primary-dark)">বাতিঘর — ড্যাশবোর্ড</h1>
+        <div><span id="admin-email" style="color:var(--muted);margin-right:10px"></span>
+          <button id="logout" class="btn btn-outline btn-sm">লগআউট</button></div>
+      </div>
+
+      <div class="admin-layout">
+        <aside class="admin-side">
+          <button data-panel="posts" class="active">📝 লেখা ও ঘোষণা</button>
+          <button data-panel="about">ℹ️ আমাদের কথা</button>
+          <button data-panel="logo">🏮 লোগো</button>
+          <button data-panel="gallery">🖼️ গ্যালারি</button>
+          <button data-panel="advisors">🎓 উপদেষ্টামণ্ডলী</button>
+          <button data-panel="committee">👥 কার্যনির্বাহী কমিটি</button>
+          <button data-panel="members">📋 সাধারণ সদস্য</button>
+        </aside>
+
+        <section>
+          <!-- Posts -->
+          <div id="panel-posts" class="panel">
+            <div class="card">
+              <h2 id="post-form-title">নতুন লেখা লিখুন</h2>
+              <form id="post-form">
+                <input type="hidden" id="post-id">
+                <label>শিরোনাম</label>
+                <input id="post-title" required>
+                <label>বিভাগ (ঐচ্ছিক — যেমন: ঘোষণা, প্রবন্ধ)</label>
+                <input id="post-category">
+                <label>বিস্তারিত লেখা</label>
+                <textarea id="post-body" style="min-height:260px" required></textarea>
+                <div class="actions" style="margin-top:12px">
+                  <button class="btn">সংরক্ষণ করুন</button>
+                  <button type="button" id="post-cancel" class="btn btn-outline hidden">বাতিল</button>
+                </div>
+              </form>
+            </div>
+            <div class="card" style="margin-top:20px"><h2>প্রকাশিত লেখাসমূহ</h2><div id="posts-list"></div></div>
+          </div>
+
+          <!-- About -->
+          <div id="panel-about" class="panel hidden">
+            <div class="card">
+              <h2>"আমাদের কথা" পাতা সম্পাদনা</h2>
+              <form id="about-form"><div id="about-fields"></div>
+                <button class="btn" style="margin-top:14px">সংরক্ষণ করুন</button></form>
+            </div>
+          </div>
+
+          <!-- Logo -->
+          <div id="panel-logo" class="panel hidden">
+            <div class="card">
+              <h2>বাতিঘর লোগো</h2>
+              <p style="color:var(--muted)">বর্গাকার (যেমন ৫১২×৫১২) PNG/JPG ছবি ব্যবহার করুন।</p>
+              <span class="logo-slot logo-preview" data-logo><span class="logo-fallback">বাতিঘর</span></span>
+              <input type="file" id="logo-file" accept="image/*">
+              <div class="actions" style="margin-top:12px">
+                <button id="logo-upload" class="btn">আপলোড / পরিবর্তন করুন</button>
+                <button id="logo-remove" class="btn btn-outline">লোগো সরান</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Gallery -->
+          <div id="panel-gallery" class="panel hidden">
+            <div class="card">
+              <h2>নতুন ছবি যোগ করুন</h2>
+              <form id="gallery-form">
+                <label>ছবি</label>
+                <input type="file" id="gallery-file" accept="image/*" required>
+                <div class="form-row">
+                  <div><label>ক্যাপশন</label><input id="gallery-caption" required></div>
+                  <div><label>তারিখ</label><input type="date" id="gallery-date"></div>
+                </div>
+                <button class="btn" style="margin-top:14px">আপলোড করুন</button>
+              </form>
+            </div>
+            <div class="card" style="margin-top:20px"><h2>গ্যালারির ছবিসমূহ</h2><div id="gallery-list"></div></div>
+          </div>
+
+          <!-- People panels are generated by admin.js -->
+          <div id="panel-advisors" class="panel hidden"></div>
+          <div id="panel-committee" class="panel hidden"></div>
+          <div id="panel-members" class="panel hidden"></div>
+        </section>
+      </div>
+    </div>
+    <p id="auth-loading" class="loading">যাচাই করা হচ্ছে...</p>
+  </main>
+  <div id="site-footer"></div>
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

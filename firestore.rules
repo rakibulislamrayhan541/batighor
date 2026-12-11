@@ -1,0 +1,14 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // সবাই পড়তে পারবে, শুধু মালিক (Owner) লিখতে পারবে
+    // নিচের YOUR_OWNER_UID বদলে Firebase Authentication-এর User UID বসান
+    function isOwner() {
+      return request.auth != null && request.auth.uid == "YOUR_OWNER_UID";
+    }
+    match /{collection}/{docId} {
+      allow read: if true;
+      allow write: if isOwner();
+    }
+  }
+}
